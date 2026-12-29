@@ -1,7 +1,8 @@
 ---
 import { links } from '../config/site';
+import type { apps, places } from '../config/signups';
 /** `signup` picks the app's sign-up page and counts the click. `place` names the button in the reports. */
-interface Props { href?: string; signup?: 'Chicken Math 101' | 'Hatchbook'; place?: string; kind?: 'green' | 'gold' | 'line' | 'ghost'; class?: string }
+interface Props { href?: string; signup?: (typeof apps)[number]; place?: (typeof places)[number]; kind?: 'green' | 'gold' | 'line' | 'ghost'; class?: string }
 const { signup, place, kind = 'green', class: cls } = Astro.props;
 const href = signup ? (signup === 'Hatchbook' ? links.hatchbookSignUp : links.cm101SignUp) : Astro.props.href;
 ---

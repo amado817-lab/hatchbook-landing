@@ -1,1 +1,1 @@
-{ "extends": "astro/tsconfigs/strict", "include": [".astro/types.d.ts", "src/**/*", "astro.config.ts", "tests/**/*", "playwright.config.ts"], "exclude": ["dist"], "compilerOptions": { "types": ["node"] } }
+{ "extends": "astro/tsconfigs/strict", "include": [".astro/types.d.ts", "src/**/*", "astro.config.ts", "tests/**/*", "worker/**/*", "playwright.config.ts"], "exclude": ["dist"], "compilerOptions": { "types": ["node"] } }
