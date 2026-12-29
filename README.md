@@ -29,5 +29,4 @@ Amado approved the launch on December 29, 2026, so `launchApproved` in `src/conf
 
 Still to do:
 
-- Remove "coming soon" from the move to Hatchbook once that feature is live. Search `src` for "coming soon".
 - Turn on Web Analytics in the Vercel project. Page views work on every plan; sign-up click counts need Pro.
