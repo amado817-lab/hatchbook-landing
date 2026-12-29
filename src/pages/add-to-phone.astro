@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import { browsers } from '../config/browsers';
+import { links } from '../config/site';
+---
+<Base title="How to Add Hatchbook or Chicken Math 101 to Your Phone" description="Add Hatchbook or Chicken Math 101 to your phone’s home screen. Steps for Safari, Chrome, Samsung Internet, Firefox and Edge on iPhone and Android.">
+  <section class="section pad sage">
+    <div class="wrap narrow">
+      <h1>How to add the app to your phone</h1>
+      <p class="lead">Put Hatchbook or Chicken Math 101 on your home screen and open it with one tap. It takes about a minute, and there’s nothing to download from an app store.</p>
+    </div>
+  </section>
+
+  <section class="section pad white">
+    <div class="wrap narrow guide">
+      <p class="notice" data-notice="computer" hidden>You’re on a computer. Open <strong>www.gethatchbook.com/add-to-phone</strong> on your phone to see the steps for its browser first.</p>
+      <p class="notice" data-notice="in-app" hidden>This page opened inside another app, which may not be able to add to your home screen. Open <strong>www.gethatchbook.com/add-to-phone</strong> in Safari or Chrome instead.</p>
+
+      <h2>1. Open your app and log in</h2>
+      <p>Use the browser you’re in now. The app opens in a new tab, so you can come back to these steps.</p>
+      <div class="buttons">
+        <a class="btn green" href={links.cm101LogIn} target="_blank" rel="noopener">Open Chicken Math 101</a>
+        <a class="btn green" href={links.hatchbookLogIn} target="_blank" rel="noopener">Open Hatchbook</a>
+      </div>
+
+      <h2>2. Add it to your home screen</h2>
+      <p>Do these steps in the app’s tab, not on this page. Choose your browser:</p>
+      <div class="browsers">
+        {browsers.map((b) => (
+          <details data-browser={b.id}>
+            <summary><h3>{b.name}</h3><span class="yours" hidden>Your browser</span></summary>
+            <ol>{b.steps.map((s) => <li set:html={s} />)}</ol>
+            {b.note && <p>{b.note}</p>}
+          </details>
+        ))}
+      </div>
+
+      <h2>3. Open it from your home screen</h2>
+      <p>Tap the new icon. You may need to log in once more the first time. Your records are the same as in your browser.</p>
+      <p class="small-print">Menu names can change when your browser updates. If yours look different, look for “Home Screen” or “Install” in the browser’s menu.</p>
+    </div>
+  </section>
+  <script>import '../scripts/add-to-phone.ts';</script>
+</Base>

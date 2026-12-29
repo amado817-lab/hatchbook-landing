@@ -7,6 +7,7 @@ The public site for [Hatchbook](https://app.gethatchbook.com) and Chicken Math 1
 | `/` | `src/pages/index.astro` |
 | `/chicken-math-101` | `src/pages/chicken-math-101.astro` |
 | `/breeders` | `src/pages/breeders.astro` |
+| `/add-to-phone` | `src/pages/add-to-phone.astro`, with the steps in `src/config/browsers.ts` |
 
 Sign-up links are in `src/config/site.ts`, and the questions are in `src/config/faqs.ts`, which also feeds the structured data.
 

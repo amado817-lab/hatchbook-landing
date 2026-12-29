@@ -151,6 +151,22 @@ figcaption { margin-top: 12px; color: var(--muted); }
 .records > div { padding-top: 18px; border-top: 1px solid rgb(255 255 255 / .35); }
 .records p { margin-top: 8px; font-size: 16px; }
 
+/* Add to my phone */
+.narrow { max-width: 760px; } .narrow .lead { margin-top: 18px; }
+.guide h2:not(:first-of-type) { margin-top: 56px; } .guide h2 { font-size: clamp(24px, 3vw, 32px); } .guide .buttons { margin-top: 20px; }
+.notice { margin-bottom: 40px; padding: 16px 20px; border-radius: 12px; background: var(--gold-soft); color: var(--ink); }
+.browsers { display: flex; flex-direction: column; gap: 12px; margin-top: 24px; }
+.browsers details { border: 1px solid var(--line); border-radius: 14px; background: var(--cream); }
+.browsers summary { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-height: 60px; padding: 14px 52px 14px 20px; cursor: pointer; list-style: none; }
+.browsers summary::-webkit-details-marker { display: none; }
+.browsers summary::after { content: '+'; position: absolute; top: 17px; right: 20px; font-size: 26px; line-height: 1; color: var(--green); } .browsers [open] summary::after { content: '\2212'; }
+.browsers h3 { font-size: 19px; }
+.yours { padding: 3px 10px; border-radius: 99px; background: var(--green); color: #fff; font-size: 14px; font-weight: 600; }
+.browsers ol { padding: 0 20px 20px 44px; list-style: decimal; } .browsers li { padding-left: 6px; font-size: 17px; } .browsers li + li { margin-top: 10px; }
+.browsers details > p { padding: 0 20px 20px; font-size: 16px; }
+.small-print { margin-top: 14px; } .hb-hero .small-print, .cm-hero .small-print { margin-top: 0; }
+.green .small-print a { color: #fff; } .more { margin-top: 12px; font-weight: 600; }
+
 @media (max-width: 900px) {
   .timeline { grid-template-columns: 1fr; }
   .timeline li { padding: 0 0 32px 48px; }

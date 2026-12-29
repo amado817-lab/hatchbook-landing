@@ -3,7 +3,8 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { launchApproved } from '../src/config/site';
 
-const pages = ['/', '/chicken-math-101', '/breeders'];
+const appPages = ['/', '/chicken-math-101', '/breeders'];
+const pages = [...appPages, '/add-to-phone'];
 const live = 'https://www.gethatchbook.com';
 
 for (const path of pages) {
@@ -18,6 +19,7 @@ for (const path of pages) {
     expect((await page.locator('meta[name=description]').getAttribute('content'))!.length).toBeLessThanOrEqual(165);
     await expect(page.locator('meta[name=robots]')).toHaveCount(launchApproved ? 0 : 1);
 
+    if (path === '/add-to-phone') return expect(problems).toEqual([]);
     // Structured data only repeats questions that people can see
     const graph = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!)['@graph'];
     const questions = graph.find((n: { '@type': string }) => n['@type'] === 'FAQPage').mainEntity.map((q: { name: string }) => q.name);
@@ -58,6 +60,38 @@ test('sign-up buttons go to the right app and are counted', async ({ page }) => 
   await page.locator('main').getByRole('link', { name: 'Join the free beta' }).click();
   expect(await page.evaluate(() => (window as unknown as { vaq: unknown }).vaq)).toEqual([['event', { name: 'Sign-up click', data: { app: 'Hatchbook', button: 'page top' } }]]);
 });
+
+const iphone = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) ';
+const droid = 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) ';
+const visitors: [string, string, string][] = [
+  ['Safari on iPhone', iphone + 'Version/26.0 Mobile/15E148 Safari/604.1', 'ios-safari'],
+  ['Chrome on iPhone', iphone + 'CriOS/143.0.0.0 Mobile/15E148 Safari/604.1', 'ios-chrome'],
+  ['Firefox on iPhone', iphone + 'FxiOS/146.0 Mobile/15E148 Safari/605.1.15', 'ios-other'],
+  ['Edge on iPhone', iphone + 'Version/26.0 EdgiOS/143.0.0.0 Mobile/15E148 Safari/604.1', 'ios-other'],
+  ['Chrome on Android', droid + 'Chrome/143.0.0.0 Mobile Safari/537.36', 'android-chrome'],
+  ['Samsung Internet', droid + 'SamsungBrowser/29.0 Chrome/136.0.0.0 Mobile Safari/537.36', 'android-samsung'],
+  ['Firefox on Android', 'Mozilla/5.0 (Android 16; Mobile; rv:146.0) Gecko/146.0 Firefox/146.0', 'android-firefox'],
+  ['Edge on Android', droid + 'Chrome/143.0.0.0 Mobile Safari/537.36 EdgA/143.0.0.0', 'android-edge'],
+  ['Facebook on iPhone', iphone + 'Mobile/15E148 [FBAN/FBIOS;FBAV/540.0]', 'in-app'],
+  ['a computer', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36', 'computer'],
+];
+for (const [name, userAgent, expected] of visitors) {
+  test(`add-to-phone steps match ${name}`, async ({ browser }) => {
+    const page = await browser.newPage({ userAgent });
+    await page.goto('/add-to-phone');
+    const guides = page.locator('details');
+    if (expected === 'computer' || expected === 'in-app') {
+      await expect(page.locator('.notice:visible')).toHaveAttribute('data-notice', expected);
+      await expect(page.locator('details[open]')).toHaveCount(0);
+    } else {
+      await expect(page.locator('details[open]')).toHaveAttribute('data-browser', expected);
+      await expect(guides.first()).toHaveAttribute('data-browser', expected);
+      await expect(guides.first().getByText('Your browser')).toBeVisible();
+      await expect(page.locator('.notice:visible')).toHaveCount(0);
+    }
+    await page.close();
+  });
+}
 
 test('robots, sitemap, llms.txt and the 404 page are real', async ({ request }) => {
   expect(await (await request.get('/robots.txt')).text()).toContain(`Sitemap: ${live}/sitemap-index.xml`);
