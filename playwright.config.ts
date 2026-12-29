@@ -3,5 +3,5 @@ import { defineConfig } from '@playwright/test';
 export default defineConfig({
   testDir: 'tests', fullyParallel: true, reporter: 'list',
   use: { baseURL: 'http://localhost:4180', launchOptions: { executablePath: process.env.CHROMIUM_PATH } },
-  webServer: { command: 'node tests/serve.mjs', url: 'http://localhost:4180', reuseExistingServer: true },
+  webServer: { command: 'wrangler d1 execute CLICKS --local --file worker/clicks.sql && wrangler dev --port 4180', url: 'http://localhost:4180', reuseExistingServer: true },
 });

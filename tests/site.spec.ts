@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { launchApproved } from '../src/config/site';
@@ -57,8 +58,14 @@ test('sign-up buttons go to the right app and are counted', async ({ page }) => 
   }
   await page.goto('/breeders');
   await page.evaluate(() => document.addEventListener('click', (e) => e.preventDefault()));
+  const total = () => JSON.parse(execFileSync('npx', ['wrangler', 'd1', 'execute', 'CLICKS', '--local', '--json', '--command', "SELECT SUM(total) AS n FROM clicks WHERE app = 'Hatchbook' AND button = 'page top'"], { encoding: 'utf8' }))[0].results[0].n ?? 0;
+  const before = total();
   await page.locator('main').getByRole('link', { name: 'Join the free beta' }).click();
-  expect(await page.evaluate(() => (window as unknown as { vaq: unknown }).vaq)).toEqual([['event', { name: 'Sign-up click', data: { app: 'Hatchbook', button: 'page top' } }]]);
+  await expect.poll(total).toBe(before + 1);
+});
+
+test('the click counter ignores anything that is not a sign-up button', async ({ request }) => {
+  for (const data of ['', 'null', '{"app":"Hatchbook","button":"other"}', '{"app":"other","button":"header"}']) expect((await request.post('/api/click', { data })).status(), data).toBe(400);
 });
 
 const iphone = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) ';
@@ -92,6 +99,14 @@ for (const [name, userAgent, expected] of visitors) {
     await page.close();
   });
 }
+
+test('security headers and clean addresses', async ({ request }) => {
+  const { headers } = JSON.parse(readFileSync('vercel.json', 'utf8'));
+  for (const path of ['/', '/no-such-page']) for (const h of headers[0].headers) expect((await request.get(path)).headers()[h.key.toLowerCase()], h.key).toBe(h.value);
+  const css = (await (await request.get('/')).text()).match(/\/_astro\/[^"]+\.css/)![0];
+  expect((await request.get(css)).headers()['cache-control']).toBe(headers[1].headers[0].value);
+  for (const path of ['/breeders/', '/breeders.html']) expect((await request.get(path, { maxRedirects: 0 })).headers().location).toBe('/breeders');
+});
 
 test('robots, sitemap, llms.txt and the 404 page are real', async ({ request }) => {
   expect(await (await request.get('/robots.txt')).text()).toContain(`Sitemap: ${live}/sitemap-index.xml`);

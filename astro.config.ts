@@ -7,7 +7,8 @@ const launchGuard = {
   name: 'launch-guard',
   hooks: {
     'astro:config:setup': () => {
-      if (process.env.VERCEL_ENV === 'production' && !launchApproved) throw new Error('Production build stopped: launchApproved is false in src/config/site.ts');
+      const production = process.env.VERCEL_ENV === 'production' || process.env.WORKERS_CI_BRANCH === 'main';
+      if (production && !launchApproved) throw new Error('Production build stopped: launchApproved is false in src/config/site.ts');
     },
   },
 };

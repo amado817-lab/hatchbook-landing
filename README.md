@@ -1,6 +1,6 @@
 # Hatchbook landing site
 
-The public site for [Hatchbook](https://app.gethatchbook.com) and Chicken Math 101. It is a static [Astro](https://astro.build) site, made for Vercel.
+The public site for [Hatchbook](https://app.gethatchbook.com) and Chicken Math 101. It is a static [Astro](https://astro.build) site that is moving from Vercel to Cloudflare. It works on both.
 
 | Page | File |
 | --- | --- |
@@ -27,6 +27,14 @@ The app screenshots in `src/assets/shots/` show a made-up farm, never real custo
 
 Amado approved the launch on December 29, 2026, so `launchApproved` in `src/config/site.ts` is `true` and merges to `main` publish the site. Set it to `false` to stop production builds.
 
-Still to do:
+## Cloudflare
 
-- Turn on Web Analytics in the Vercel project. Page views work on every plan; sign-up click counts need Pro.
+`wrangler.jsonc` has the settings. Cloudflare serves the pages from `dist/`, with the headers in `public/_headers`. Keep those the same as `vercel.json` until Vercel is closed.
+
+`worker/index.ts` counts sign-up clicks. It keeps one total for each day (Central time), app and button, and nothing about the visitor. On Vercel, clicks are not counted. To read the totals, open the `hatchbook-landing-clicks` database under D1 in Cloudflare and run:
+
+```sql
+SELECT * FROM clicks ORDER BY day DESC;
+```
+
+The buttons it accepts are in `src/config/signups.ts`. `worker/clicks.sql` creates the table and has to run once in a new database.
