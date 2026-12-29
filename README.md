@@ -25,9 +25,9 @@ The app screenshots in `src/assets/shots/` show a made-up farm, never real custo
 
 ## Launch
 
-`launchApproved` in `src/config/site.ts` is `false`. Until Amado approves the launch and it is set to `true`, Vercel production builds stop, and every page asks search engines not to index it. Preview builds work.
+Amado approved the launch on December 29, 2026, so `launchApproved` in `src/config/site.ts` is `true` and merges to `main` publish the site. Set it to `false` to stop production builds.
 
-Before launch:
+Still to do:
 
 - Remove "coming soon" from the move to Hatchbook once that feature is live. Search `src` for "coming soon".
 - Turn on Web Analytics in the Vercel project. Page views work on every plan; sign-up click counts need Pro.

@@ -2,7 +2,7 @@
  * Set to true only after Amado approves the launch.
  * While it is false, a Vercel production build stops and every page asks search engines not to index it.
  */
-export const launchApproved = false;
+export const launchApproved = true;
 
 export const site = {
   url: 'https://www.gethatchbook.com',
