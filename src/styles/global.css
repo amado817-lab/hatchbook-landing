@@ -117,7 +117,7 @@ p { max-width: 60ch; font-size: 17px; color: var(--muted); text-wrap: pretty; }
 .duo { display: flex; justify-content: center; align-items: flex-start; align-self: end; gap: 20px; height: 520px; overflow: hidden; }
 .duo .phone { flex: 0 1 262px; min-width: 0; } .duo .phone + .phone { margin-top: 56px; }
 .streak { display: flex; justify-content: center; padding: 48px 20px; border-radius: 20px; background: var(--sage); }
-.streak img { border-radius: 18px; box-shadow: var(--shadow); }
+.streak img { width: min(100%, 360px); border-radius: 18px; box-shadow: var(--shadow); }
 .section > .wrap > .screen { margin-top: 24px; }
 .math { padding-block: clamp(48px, 6vw, 80px); background: var(--gold-soft); }
 .math .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 40px; }

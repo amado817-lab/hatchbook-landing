@@ -20,12 +20,13 @@ npm run build    # writes dist/
 npm test         # build first; set CHROMIUM_PATH or run `npx playwright install chromium`
 ```
 
+The app screenshots in `src/assets/shots/` show a made-up farm, never real customer data.
+
 ## Launch
 
 `launchApproved` in `src/config/site.ts` is `false`. Until Amado approves the launch and it is set to `true`, Vercel production builds stop, and every page asks search engines not to index it. Preview builds work.
 
 Before launch:
 
-- Replace the app screenshots in `src/assets/shots/` with sample farm data. The current ones show test data.
 - Remove "coming soon" from the move to Hatchbook once that feature is live. Search `src` for "coming soon".
 - Turn on Web Analytics in the Vercel project. Page views work on every plan; sign-up click counts need Pro.

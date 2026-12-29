@@ -8,7 +8,7 @@ import Phone from '../components/Phone.astro';
 import Screen from '../components/Screen.astro';
 import Ticks from '../components/Ticks.astro';
 import hen from '../assets/hen.webp';
-import streak from '../assets/streak.png';
+import streak from '../assets/shots/cm-streak.webp';
 import eggs from '../assets/shots/cm-eggs.webp';
 import finances from '../assets/shots/cm-fin.webp';
 import reports from '../assets/shots/cm-reports.webp';
@@ -37,7 +37,7 @@ const steps = [
 
   <section class="section pad cream" id="how">
     <div class="wrap split">
-      <div class="streak"><Image src={streak} alt="Egg card showing a 12-day logging streak" /></div>
+      <div class="streak"><Image src={streak} alt="Egg card showing a 26-day logging streak" widths={[360, streak.width]} sizes="360px" /></div>
       <div class="copy">
         <h2>Log eggs while you’re still at the coop</h2>
         <p>Enter the count, choose eating or hatching eggs, and save. Your daily, weekly and monthly totals update on their own.</p>
@@ -61,7 +61,7 @@ const steps = [
     <div class="wrap">
       <h2>Reports that answer “was it worth it?”</h2>
       <p>Pick this month, the last three months, the year so far or your own dates. You get egg totals, income, spending and the cost per bird.</p>
-      <Screen src={reports} alt="Reports screen showing eggs by day, revenue, expenses and net loss" sizes="(min-width: 1280px) 1152px, 90vw" />
+      <Screen src={reports} alt="Reports screen showing eggs by day, revenue, expenses and net profit" sizes="(min-width: 1280px) 1152px, 90vw" />
     </div>
   </section>
 
