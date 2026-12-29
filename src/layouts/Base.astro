@@ -1,0 +1,53 @@
+---
+import '@fontsource/lora/latin-700.css';
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-500.css';
+import '@fontsource/inter/latin-600.css';
+import '@fontsource/inter/latin-700.css';
+import '../styles/global.css';
+import headingFont from '@fontsource/lora/files/lora-latin-700-normal.woff2?url';
+import bodyFont from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { launchApproved, site } from '../config/site';
+import { organization, website } from '../lib/schema';
+interface Props { title: string; description: string; schema?: object[]; noindex?: boolean }
+const { title, description, schema = [], noindex } = Astro.props;
+const canonical = new URL(Astro.url.pathname.replace(/(\/index)?(\.html)?$/, '') || '/', site.url).href;
+const image = new URL('/og.jpg', site.url).href;
+const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': [organization(), website(), ...schema] }).replace(/</g, '\\u003c');
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {!noindex && <link rel="canonical" href={canonical} />}
+    {(noindex || !launchApproved) && <meta name="robots" content="noindex" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:alt" content="Hatchbook and Chicken Math 101: flock records for keepers and breeders" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href={headingFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#254735" />
+    <script is:inline type="application/ld+json" set:html={json} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header />
+    <main id="main" tabindex="-1"><slot /></main>
+    <Footer />
+    <script>import '../scripts/track.ts';</script>
+    {process.env.VERCEL && <script is:inline defer src="/_vercel/insights/script.js"></script>}
+  </body>
+</html>

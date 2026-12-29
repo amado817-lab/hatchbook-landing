@@ -1,0 +1,80 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import Faqs from '../components/Faqs.astro';
+import Final from '../components/Final.astro';
+import Phone from '../components/Phone.astro';
+import Ticks from '../components/Ticks.astro';
+import farm from '../assets/farm.webp';
+import eggs from '../assets/shots/cm-eggs.webp';
+import batch from '../assets/shots/hb-batch.webp';
+import { homeFaqs } from '../config/faqs';
+import { faqPage } from '../lib/schema';
+
+const compare = [
+  ['Best for', 'Egg and money tracking for the whole flock', 'Individual birds, breeding and hatching'],
+  ['Birds', 'Counts by species', 'A profile for each bird, with band numbers'],
+  ['Eggs', 'Daily totals by species', 'By pen, including egg colors'],
+  ['Money', 'Sales, expenses and net income', 'Sales, customers, waitlist and recurring expenses'],
+  ['Hatching', 'Not included', 'Batches, candling, lockdown and hatch day'],
+  ['Spreadsheets', 'Not included', 'Import a bird list, export your records'],
+  ['Moving up', 'Move your data to Hatchbook (coming soon)', 'Brings in your Chicken Math 101 data (coming soon)'],
+  ['Price', 'Free', 'Free during beta'],
+];
+---
+<Base
+  title="Hatchbook | Flock Record Keeping Apps for Keepers and Breeders"
+  description="Two simple apps for poultry people. Chicken Math 101 tracks eggs and costs for backyard flocks. Hatchbook tracks birds, pedigrees and incubation for breeders."
+  schema={[faqPage(homeFaqs)]}
+>
+  <section class="hero pad">
+    <Image class="hero-photo" src={farm} alt="Hens grazing beside a red coop at sunrise" widths={[640, 960, 1400]} sizes="100vw" quality={65} loading="eager" fetchpriority="high" />
+    <div class="wrap">
+      <h1>Flock records for keepers and breeders</h1>
+      <p class="lead">Two simple apps for poultry people. Chicken Math 101 tracks eggs and money for a backyard flock. Hatchbook adds birds, bloodlines and incubation for breeders.</p>
+      <div class="buttons"><Button href="/chicken-math-101" kind="gold">I keep a backyard flock</Button><Button href="/breeders" kind="gold">I breed or hatch birds</Button></div>
+    </div>
+  </section>
+
+  <section class="choose pad cream" id="choose">
+    <div class="wrap cards">
+      <article class="card">
+        <div class="card-top"><Phone src={eggs} alt="Chicken Math 101 egg log on a phone" /></div>
+        <div class="card-body">
+          <div><p class="who">For backyard keepers</p><h2>Chicken Math 101</h2></div>
+          <p>Log eggs, sales and expenses, and see whether the flock is paying its way.</p>
+          <Ticks items={['Daily egg log', 'Sales and expenses in one place', 'Flock counts by species']} />
+          <div class="buttons"><Button signup="Chicken Math 101" place="home card">Start free</Button><Button href="/chicken-math-101" kind="line">See Chicken Math 101</Button></div>
+          <p class="small-print">Free, and staying free.</p>
+        </div>
+      </article>
+      <article class="card dark">
+        <div class="card-top"><Phone src={batch} alt="Hatchbook incubation batch on a phone" /></div>
+        <div class="card-body">
+          <div><p class="who">For breeders and small hatcheries</p><h2>Hatchbook</h2></div>
+          <p>Keep every bird, pairing and hatch on record, from leg band to hatch day.</p>
+          <Ticks items={['A profile for every bird', 'Pens, pedigrees and shared-ancestor checks', 'Incubation batches with reminders', 'Health, sales and waitlist records']} />
+          <div class="buttons"><Button signup="Hatchbook" place="home card" kind="gold">Join the free beta</Button><Button href="/breeders" kind="ghost">See Hatchbook</Button></div>
+          <p class="small-print">Free during beta.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section pad white">
+    <div class="wrap">
+      <h2>Which one do you need?</h2>
+      <p>Start with what you want to keep track of. If you count eggs and costs, choose Chicken Math 101. If you pair birds or run an incubator, choose Hatchbook.</p>
+      <table class="compare">
+        <thead><tr><th scope="col">Compare</th><th scope="col">Chicken Math 101</th><th scope="col">Hatchbook</th></tr></thead>
+        <tbody>{compare.map(([name, cm, hb]) => <tr><th scope="row">{name}</th><td>{cm}</td><td>{hb}</td></tr>)}</tbody>
+      </table>
+    </div>
+  </section>
+
+  <Faqs items={homeFaqs} />
+  <Final title="Pick the app that fits your flock" text="Chicken Math 101 is free. Hatchbook is free during its beta. Both run in your browser, on a phone or a computer.">
+    <Button signup="Chicken Math 101" place="home bottom" kind="gold">Start Chicken Math 101</Button><Button signup="Hatchbook" place="home bottom" kind="gold">Join the Hatchbook beta</Button>
+  </Final>
+</Base>

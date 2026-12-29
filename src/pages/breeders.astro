@@ -1,0 +1,81 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import Faqs from '../components/Faqs.astro';
+import Final from '../components/Final.astro';
+import Phone from '../components/Phone.astro';
+import Screen from '../components/Screen.astro';
+import barn from '../assets/shots/hb-barn.webp';
+import batch from '../assets/shots/hb-batch.webp';
+import inbreeding from '../assets/shots/hb-inb.webp';
+import incubation from '../assets/shots/hb-inc.webp';
+import lineage from '../assets/shots/hb-line.webp';
+import { breederFaqs } from '../config/faqs';
+import { app, faqPage } from '../lib/schema';
+
+const description = 'Poultry breeding software for small breeders and hatcheries. Track birds, band numbers, pedigrees, pens, incubation and hatch rates in one place. Free during beta.';
+const timeline = [
+  ['Day 0', 'Eggs set', 'Enter the count, breed and incubator.'],
+  ['Day 7', 'First candling', 'Get a reminder, then log fertile eggs.'],
+  ['Day 14', 'Second candling', 'Remove eggs that stopped developing.'],
+  ['Day 18', 'Lockdown', 'Reminder two days ahead: stop turning, raise humidity.'],
+  ['Day 21', 'Hatch day', 'Record the hatch, and your hatch rate updates.'],
+];
+const records = [
+  ['Birds', 'Band numbers, breed, sex, hatch date and photos. Import a list from a CSV or Excel file.'],
+  ['Pens', 'Group birds by breeding pen, grow-out or layers, and move them when plans change.'],
+  ['Eggs', 'Log by pen, separate hatching from eating eggs, and note egg colors.'],
+  ['Health', 'Record vaccinations, worming, injuries and quarantine, with follow-up dates.'],
+  ['Sales', 'Record eggs, chicks and birds sold, with customers and a waitlist.'],
+  ['Reports', 'Compare hatch rates by pen, review income and costs, and export to CSV.'],
+];
+const half = '(min-width: 1280px) 562px, 90vw';
+---
+<Base title="Hatchbook | Poultry Breeding Software and Incubation Tracker" description={description} schema={[app('Hatchbook', '/breeders', description), faqPage(breederFaqs)]}>
+  <section class="hb-hero pad green">
+    <div class="wrap">
+      <h1 class="app-name"><span>Hatchbook</span> <span class="tagline">Poultry breeding records, from pairing to hatch day</span></h1>
+      <p class="lead">Track every bird, pen and incubation batch in one place, and see which pens give you the best hatches.</p>
+      <div class="buttons"><Button signup="Hatchbook" place="page top" kind="gold">Join the free beta</Button><Button href="#batch" kind="ghost">Follow a batch</Button></div>
+      <div class="hero-phone"><Phone src={batch} alt="Hatchbook incubation batch on a phone" /></div>
+      <div class="hero-screen"><Image src={incubation} alt="Incubation screen with four active batches, a timeline and candling results" widths={[800, 1280]} sizes="(min-width: 1280px) 1152px, 90vw" /></div>
+    </div>
+  </section>
+
+  <section class="section pad white" id="batch">
+    <div class="wrap">
+      <h2>Follow a batch from set to hatch</h2>
+      <p>Start a batch and Hatchbook schedules the reminders. This is the timeline for chicken eggs.</p>
+      <ol class="timeline">{timeline.map(([day, title, text]) => <li><p class="day">{day}</p><h3>{title}</h3><p>{text}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="section pad cream">
+    <div class="wrap">
+      <h2>Know what’s behind every pairing</h2>
+      <p>Open any bird to see its parents and grandparents. Before you pair two birds, check their recorded family lines for shared ancestors.</p>
+      <div class="figures">
+        <figure><Screen src={lineage} alt="Pedigree for a Black Copper Marans hen" sizes={half} /><figcaption>Three generations on each bird’s profile</figcaption></figure>
+        <figure><Screen src={inbreeding} alt="Inbreeding check showing no shared ancestors" sizes={half} /><figcaption>A check based on the lineage you have recorded</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section pad green">
+    <div class="wrap">
+      <h2>One set of records for the whole operation</h2>
+      <div class="records">{records.map(([title, text]) => <div><h3>{title}</h3><p>{text}</p></div>)}</div>
+    </div>
+  </section>
+
+  <section class="section pad blush">
+    <div class="wrap split">
+      <div class="copy"><h2>Four looks, including Barn Red</h2><p>Choose Harvest, Slate, Midnight or Barn Red. Your records stay the same.</p></div>
+      <Screen src={barn} alt="Hatchbook in the Barn Red theme" sizes={half} />
+    </div>
+  </section>
+
+  <Faqs items={breederFaqs} tone="white" />
+  <Final title="Put your next hatch on record" text="Add your birds, set a batch and let the reminders keep time."><Button signup="Hatchbook" place="page bottom" kind="gold">Join the Hatchbook beta</Button></Final>
+</Base>
