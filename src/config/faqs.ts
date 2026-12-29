@@ -19,6 +19,7 @@ export const cm101Faqs: Faq[] = [
 ];
 
 export const breederFaqs: Faq[] = [
+  { q: 'Does Hatchbook work on my phone?', a: 'Yes. It runs in your phone’s web browser, and you can add it to your home screen like an app. Your records are the same on your phone and computer.' },
   { q: 'How do I calculate hatch rate?', a: 'Divide the chicks hatched by the eggs set, then multiply by 100. For example, 30 chicks from 42 eggs is a 71% hatch rate. Hatchbook works it out for each batch and pen.' },
   { q: 'Is Hatchbook free?', a: 'Yes, during the beta, with every feature included and no credit card needed. Pricing will be announced before the public launch, and beta users get advance notice and a discount.' },
   { q: 'Can I import and export records?', a: 'You can import your bird list from a CSV or Excel file. You can export birds, eggs, sales, health records and reports to CSV. Coming soon: moving your data over from Chicken Math 101.' },

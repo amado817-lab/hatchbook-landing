@@ -133,9 +133,12 @@ p { max-width: 60ch; font-size: 17px; color: var(--muted); text-wrap: pretty; }
 .hb-hero .app-name span { font-size: clamp(54px, 9vw, 116px); }
 .hb-hero .app-name .tagline { font-size: clamp(24px, 2.9vw, 36px); color: var(--gold); }
 .hb-hero .buttons { justify-content: center; margin-top: 6px; }
-.hero-screen { width: 100%; height: clamp(220px, 44vw, 560px); margin-top: 38px; overflow: hidden; border-radius: 16px 16px 0 0; }
+.hero-shots { position: relative; width: 100%; margin-top: 38px; }
+.hero-screen { width: 100%; height: clamp(220px, 44vw, 560px); overflow: hidden; border-radius: 16px 16px 0 0; }
 .hero-screen img { width: 100%; }
-.hero-phone { display: none; height: 440px; margin-top: 18px; overflow: hidden; } .hero-phone .phone { width: 270px; }
+.hero-phone { position: absolute; right: 3%; bottom: 0; width: clamp(170px, 22vw, 270px); height: 86%; } .hero-phone .phone { box-shadow: 0 14px 44px rgb(0 0 0 / .4); }
+.phones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 36px; text-align: center; }
+.phones figure > div { display: flex; justify-content: center; }
 .timeline { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 40px; }
 .timeline li { position: relative; padding: 52px 20px 0 0; }
 .timeline li::before { content: ''; position: absolute; top: 0; left: 0; width: 26px; height: 34px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: var(--green); }
@@ -162,5 +165,7 @@ figcaption { margin-top: 12px; color: var(--muted); }
   .compare { font-size: 14px; } .compare th, .compare td { padding: 12px 6px; }
   .compare thead th { font-size: 17px; } .compare thead th:first-child { font-size: 14px; }
   .duo { height: 380px; }
-  .hero-screen { display: none; } .hero-phone { display: block; }
+  .hero-screen { display: none; } .hero-shots { margin-top: 18px; }
+  .hero-phone { position: static; width: 270px; height: 440px; margin-inline: auto; overflow: hidden; }
+  .phones { grid-template-columns: 1fr; } .phones figure > div { height: 400px; overflow: hidden; }
 }

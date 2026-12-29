@@ -6,6 +6,9 @@ import Faqs from '../components/Faqs.astro';
 import Final from '../components/Final.astro';
 import Phone from '../components/Phone.astro';
 import Screen from '../components/Screen.astro';
+import bird from '../assets/shots/hb-m-bird.webp';
+import incubationPhone from '../assets/shots/hb-m-inc.webp';
+import log from '../assets/shots/hb-m-log.webp';
 import barn from '../assets/shots/hb-barn.webp';
 import batch from '../assets/shots/hb-batch.webp';
 import inbreeding from '../assets/shots/hb-inb.webp';
@@ -38,8 +41,11 @@ const half = '(min-width: 1280px) 562px, 90vw';
       <h1 class="app-name"><span>Hatchbook</span> <span class="tagline">Poultry breeding records, from pairing to hatch day</span></h1>
       <p class="lead">Track every bird, pen and incubation batch in one place, and see which pens give you the best hatches.</p>
       <div class="buttons"><Button signup="Hatchbook" place="page top" kind="gold">Join the free beta</Button><Button href="#batch" kind="ghost">Follow a batch</Button></div>
-      <div class="hero-phone"><Phone src={batch} alt="Hatchbook incubation batch on a phone" /></div>
-      <div class="hero-screen"><Image src={incubation} alt="Incubation screen with four active batches, a timeline and candling results" widths={[800, 1280, 2304]} sizes="(min-width: 1280px) 1152px, 90vw" /></div>
+      <p class="small-print">Free during beta. Works on any phone or computer.</p>
+      <div class="hero-shots">
+        <div class="hero-screen"><Image src={incubation} alt="Incubation screen with four active batches, a timeline and candling results" widths={[800, 1280, 2304]} sizes="(min-width: 1280px) 1152px, 90vw" /></div>
+        <div class="hero-phone"><Phone src={incubationPhone} alt="The same incubation screen on a phone" eager /></div>
+      </div>
     </div>
   </section>
 
@@ -48,6 +54,18 @@ const half = '(min-width: 1280px) 562px, 90vw';
       <h2>Follow a batch from set to hatch</h2>
       <p>Start a batch and Hatchbook schedules the reminders. This is the timeline for chicken eggs.</p>
       <ol class="timeline">{timeline.map(([day, title, text]) => <li><p class="day">{day}</p><h3>{title}</h3><p>{text}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="section pad sage" id="phone">
+    <div class="wrap">
+      <h2>Take Hatchbook out to the pens</h2>
+      <p>Hatchbook works on your phone as well as your computer, with the same records on both. Open it in your phone’s browser and add it to your home screen like an app. There’s nothing to download from an app store.</p>
+      <div class="phones">
+        <figure><div><Phone src={log} alt="Log Eggs screen on a phone, with a counter for each pen" /></div><figcaption>Log eggs pen by pen</figcaption></figure>
+        <figure><div><Phone src={bird} alt="A hen’s profile on a phone, with band numbers and pen" /></div><figcaption>Look up a bird by its band</figcaption></figure>
+        <figure><div><Phone src={batch} alt="Incubation batch on a phone, on day 12 of 21" /></div><figcaption>Check a batch and log candling</figcaption></figure>
+      </div>
     </div>
   </section>
 
