@@ -1,0 +1,12 @@
+---
+import Brand from './Brand.astro';
+import { links, site } from '../config/site';
+---
+<footer class="footer pad">
+  <div class="wrap grid">
+    <div><Brand /><p>{site.description}</p></div>
+    <nav aria-label="Apps"><p>Apps</p><a href="/chicken-math-101">Chicken Math 101</a><a href="/breeders">Hatchbook</a><a href="/add-to-phone">How to add to my phone</a></nav>
+    <nav aria-label="Log in"><p>Log in</p><a href={links.cm101LogIn}>Chicken Math 101</a><a href={links.hatchbookLogIn}>Hatchbook</a></nav>
+    <nav aria-label="Legal"><p>Legal</p><a href={links.privacy}>Privacy policy</a><a href={links.terms}>Terms of service</a></nav>
+  </div>
+</footer>

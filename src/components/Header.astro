@@ -1,0 +1,18 @@
+---
+import Brand from './Brand.astro';
+import Button from './Button.astro';
+const path = Astro.url.pathname.replace(/\.html$/, '');
+const current = (href: string) => (path === href ? 'page' : undefined);
+---
+<header class="header pad">
+  <div class="wrap">
+    <Brand />
+    <nav aria-label="Main">
+      <a href="/chicken-math-101" aria-current={current('/chicken-math-101')}>Chicken Math 101</a>
+      <a href="/breeders" aria-current={current('/breeders')}>Hatchbook</a>
+    </nav>
+    {path === '/chicken-math-101' ? <Button signup="Chicken Math 101" place="header">Start free</Button>
+      : path === '/breeders' ? <Button signup="Hatchbook" place="header">Join the free beta</Button>
+      : <Button href="/#choose">Choose your app</Button>}
+  </div>
+</header>

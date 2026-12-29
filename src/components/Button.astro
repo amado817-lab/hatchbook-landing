@@ -1,0 +1,8 @@
+---
+import { links } from '../config/site';
+/** `signup` picks the app's sign-up page and counts the click. `place` names the button in the reports. */
+interface Props { href?: string; signup?: 'Chicken Math 101' | 'Hatchbook'; place?: string; kind?: 'green' | 'gold' | 'line' | 'ghost'; class?: string }
+const { signup, place, kind = 'green', class: cls } = Astro.props;
+const href = signup ? (signup === 'Hatchbook' ? links.hatchbookSignUp : links.cm101SignUp) : Astro.props.href;
+---
+<a href={href} class:list={['btn', kind, cls]} data-signup={signup} data-place={signup && place}><slot /></a>

@@ -1,0 +1,87 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import Faqs from '../components/Faqs.astro';
+import Final from '../components/Final.astro';
+import Phone from '../components/Phone.astro';
+import Screen from '../components/Screen.astro';
+import Ticks from '../components/Ticks.astro';
+import hen from '../assets/hen.webp';
+import streak from '../assets/shots/cm-streak.webp';
+import eggs from '../assets/shots/cm-eggs.webp';
+import finances from '../assets/shots/cm-fin.webp';
+import reports from '../assets/shots/cm-reports.webp';
+import { cm101Faqs } from '../config/faqs';
+import { app, faqPage } from '../lib/schema';
+
+const description = 'A free egg tracker and chicken expense tracker for backyard flocks. Log eggs, sales and feed costs, and see what your chickens really cost you.';
+const steps = [
+  ['Add your flock', 'Choose your species and enter how many birds you have.'],
+  ['Log your first eggs', 'Tap a number and save. Do it again tomorrow to start a streak.'],
+  ['Record a sale or expense', 'Add the feed bill or a dozen sold, and your net income updates.'],
+];
+---
+<Base title="Chicken Math 101 | Free Egg and Expense Tracker for Backyard Chickens" description={description} schema={[app('Chicken Math 101', '/chicken-math-101', description), faqPage(cm101Faqs)]}>
+  <section class="cm-hero pad sage">
+    <div class="wrap split">
+      <div class="copy">
+        <h1 class="app-name"><span>Chicken Math&nbsp;101</span> <span class="tagline">The egg and expense tracker for backyard flocks</span></h1>
+        <p class="lead">Log today’s eggs, write down what you spent on feed, and see what your chickens really cost you.</p>
+        <div class="buttons"><Button signup="Chicken Math 101" place="page top">Start free</Button><Button href="#how" kind="line">See how it works</Button></div>
+        <p class="small-print">Free, and staying free. Works on any phone or computer. <a href="/add-to-phone">How to add to my phone</a></p>
+      </div>
+      <div class="duo"><Phone src={eggs} alt="Egg log with quick-pick egg counts" eager /><Phone src={finances} alt="Finances screen with sales, expenses and net income" eager /></div>
+    </div>
+  </section>
+
+  <section class="section pad cream" id="how">
+    <div class="wrap split">
+      <div class="streak"><Image src={streak} alt="Egg card showing a 26-day logging streak" widths={[360, streak.width]} sizes="360px" /></div>
+      <div class="copy">
+        <h2>Log eggs while you’re still at the coop</h2>
+        <p>Enter the count, choose eating or hatching eggs, and save. Your daily, weekly and monthly totals update on their own.</p>
+        <Ticks items={['Quick picks for common counts', 'A streak that counts your days in a row', 'Notes for anything unusual']} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section pad white">
+    <div class="wrap split">
+      <div class="copy">
+        <h2>See where the money goes</h2>
+        <p>Sales and expenses sit in one list, so your net income is always in view. Some months the hens pay rent. Some months they don’t.</p>
+        <Ticks items={['Record eggs, birds and other sales', 'See spending by category', 'See sales, expenses and net income for the month']} />
+      </div>
+      <div class="center"><Phone src={finances} alt="Finances for the month with recent transactions" /></div>
+    </div>
+  </section>
+
+  <section class="section pad cream">
+    <div class="wrap">
+      <h2>Reports that answer “was it worth it?”</h2>
+      <p>Pick this month, the last three months, the year so far or your own dates. You get egg totals, income, spending and the cost per bird.</p>
+      <Screen src={reports} alt="Reports screen showing eggs by day, revenue, expenses and net profit" sizes="(min-width: 1280px) 1152px, 90vw" />
+    </div>
+  </section>
+
+  <section class="math pad">
+    <div class="wrap">
+      <Image src={hen} alt="" />
+      <div class="copy">
+        <h2>What does “chicken math” mean?</h2>
+        <p>Chicken math is the running joke that a flock never stays the size you planned. You go in for three hens and come home with nine. Chicken Math 101 keeps the real count, along with what those extra birds eat.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section pad cream">
+    <div class="wrap">
+      <h2>Up and running in three steps</h2>
+      <ol class="steps">{steps.map(([title, text]) => <li><h3>{title}</h3><p>{text}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <Faqs items={cm101Faqs} tone="white" />
+  <Final title="Find out what your eggs really cost" text="Set up your flock and log today’s eggs."><Button signup="Chicken Math 101" place="page bottom" kind="gold">Start Chicken Math 101 free</Button></Final>
+</Base>

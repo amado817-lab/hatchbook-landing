@@ -1,0 +1,11 @@
+---
+import type { Faq } from '../config/faqs';
+interface Props { items: Faq[]; tone?: 'cream' | 'white' }
+const { items, tone = 'cream' } = Astro.props;
+---
+<section class={`section pad ${tone}`} id="questions">
+  <div class="wrap">
+    <h2>Questions, answered</h2>
+    <div class="faqs">{items.map((f) => <div><h3>{f.q}</h3><p set:html={f.a} /></div>)}</div>
+  </div>
+</section>
