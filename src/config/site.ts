@@ -17,4 +17,5 @@ export const links = {
   hatchbookLogIn: 'https://app.gethatchbook.com/login',
   privacy: 'https://app.gethatchbook.com/privacy',
   terms: 'https://app.gethatchbook.com/terms',
+  contactEmail: 'gethatchbook@gmail.com',
 };
